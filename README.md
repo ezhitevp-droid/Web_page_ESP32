@@ -1,62 +1,85 @@
-ESP32 Web Dashboard
+# ESP32 Wi-Fi Web Server – Live Sensor Monitoring & LED Control
 
-An ESP32 that hosts its own web page. The page shows live temperature and humidity from a DHT22 sensor and provides an on/off switch for an LED. Any device on the same Wi-Fi network can open it in a browser, with no app to install.
+## Project Overview
+This project demonstrates how to create a Wi-Fi-based web server using an ESP32 microcontroller. It hosts a web page that displays real-time temperature and humidity readings from a DHT22 sensor and allows users to control an LED remotely through a web browser.
 
-Features
-Live temperature and humidity, refreshed every 2 seconds
-Toggle switch that turns the LED on and off
-Mobile-friendly layout
-JSON API for reading status and controlling the LED from other code
-Hardware
-Part	Notes
-ESP32 development board	Any common board with Wi-Fi
-DHT22 temperature and humidity sensor	Data pin to GPIO 4
-10k resistor	Pull-up between DATA and 3.3V (many breakout boards include one)
-LED	Onboard LED on GPIO 2, or an external LED with a 220–330Ω resistor
-Jumper wires	
-Wiring
-DHT22 pin	ESP32 pin
-VCC	3.3V
-GND	GND
-DATA	GPIO 4 (with 10k pull-up to 3.3V)
-Software setup
-Install the Arduino IDE and add the ESP32 board package through the Boards Manager.
-In the Library Manager, install:
-DHT sensor library by Adafruit
-Adafruit Unified Sensor (installed as a dependency)
-Open esp32_dashboard.ino.
-Set your Wi-Fi credentials:
-cpp
-const char* WIFI_SSID = "YOUR_SSID";
-const char* WIFI_PASS = "YOUR_PASSWORD";
-Select your board (for example, "ESP32 Dev Module") and the correct port.
-Upload the sketch.
-Open the Serial Monitor at 115200 baud and note the IP address printed after the Wi-Fi connects.
-Open http://<ESP32_IP>/ in a browser on the same network.
-Usage
-Temperature and humidity update automatically. A -- means the sensor has not yet returned a valid reading.
-LED switch turns the LED on or off. The switch reflects the actual LED state, so it stays correct if you reload the page.
-API
-Method	Path	Description	Response
-GET	/	Dashboard web page	HTML
-GET	/api/status	Current sensor values and LED state	{"temperature": 23.4, "humidity": 51.2, "led": true, "uptime": 1234}
-POST	/api/led/toggle	Toggles the LED	Same JSON as /api/status
+The project combines embedded systems, Wi-Fi communication, sensor interfacing, and web-based device control.
 
-Sensor values are null if no valid reading is available. Example commands:
+## Objectives
+- Create a web server using ESP32.
+- Display live temperature and humidity values.
+- Control an LED remotely through a web page.
+- Establish wireless communication using Wi-Fi.
+- Understand HTTP requests and client-server communication.
 
-bash
-curl http://<ESP32_IP>/api/status
-curl -X POST http://<ESP32_IP>/api/led/toggle
-Files
-esp32_dashboard.ino: the sketch. It runs the web server, reads the sensor, and controls the LED. The dashboard HTML is embedded in it as a string.
-index.html: the same dashboard page as a standalone file, for editing and previewing. It fetches live data only when served from the ESP32, so opening it from disk will show placeholder values.
-Customizing
-Different LED pin: change LED_PIN.
-Different sensor pin or type: change DHT_PIN or DHT_TYPE.
-Faster or slower updates: change READ_INTERVAL_MS in the sketch and the setInterval value in the page.
-Another sensor: add a global variable, read it in readSensor(), add a field to handleStatus(), and add a matching card in the HTML.
-Troubleshooting
-Temperature or humidity shows --: check the DHT22 wiring and the pull-up resistor, and confirm the sensor is powered at 3.3V.
-Page does not load: confirm your computer and the ESP32 are on the same network, and check the IP address in the Serial Monitor.
-Wi-Fi fails to connect: verify the SSID and password. The ESP32 supports 2.4 GHz networks only.
-Compile error about DHT: make sure both the DHT sensor library and Adafruit Unified Sensor are installed.
+## Components Used
+- ESP32 Development Board
+- DHT22 Temperature and Humidity Sensor
+- LED
+- 220Ω Resistor
+- Connecting Wires
+- Wokwi Simulator
+
+## Circuit Connections
+
+| Component | ESP32 Pin |
+|---|---|
+| DHT22 VCC | 3.3V |
+| DHT22 GND | GND |
+| DHT22 DATA | GPIO 15 |
+| LED Anode (+) | GPIO 2 through 220Ω resistor |
+| LED Cathode (-) | GND |
+
+## Software and Technologies
+- Arduino IDE
+- Embedded C/C++
+- ESP32 Wi-Fi
+- HTML and CSS
+- JavaScript
+- HTTP Web Server
+- Wokwi Simulator
+
+## Working Principle
+1. The ESP32 connects to a Wi-Fi network.
+2. The DHT22 sensor measures temperature and humidity.
+3. The ESP32 hosts a web server.
+4. Users access the webpage through a browser.
+5. Live sensor values are updated automatically.
+6. ON/OFF buttons send HTTP requests to control the LED remotely.
+
+## Key Features
+- Wireless web-based monitoring.
+- Real-time temperature and humidity display.
+- Remote LED ON/OFF control.
+- Automatic webpage data refresh every 2 seconds.
+- Simple and user-friendly web interface.
+
+## How to Run
+1. Open the project in Wokwi.
+2. Add the ESP32, DHT22, LED and resistor.
+3. Upload the Arduino code.
+4. Start the simulation.
+5. Open the Serial Monitor to check the Wi-Fi connection and IP address.
+6. Access the web page using the ESP32 IP address on a physical network, or use Wokwi's Private IoT Gateway with port forwarding for browser access.
+
+**Note:** Wokwi's public gateway does not provide direct incoming browser connections to the simulated ESP32. Use the Private IoT Gateway with port forwarding for browser-based access.
+
+## Applications
+- Smart home automation.
+- IoT-based environmental monitoring.
+- Wireless device control.
+- Remote sensor monitoring systems.
+- Industrial monitoring applications.
+
+## Learning Outcomes
+- ESP32 Wi-Fi configuration.
+- Sensor interfacing with microcontrollers.
+- Creating an HTTP web server.
+- HTML, CSS and JavaScript integration.
+- Remote control using HTTP requests.
+- Understanding IoT communication.
+
+## Conclusion
+This project demonstrates how an ESP32 can act as a wireless web server to monitor environmental conditions and control external devices remotely. It provides a practical foundation for developing IoT-based smart automation systems.
+
+#ESP32 #IoT #EmbeddedSystems #WebServer #WiFi #DHT22 #Arduino #Wokwi
